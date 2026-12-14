@@ -222,10 +222,11 @@ DEFAULT_DB = {
 
 
 def load_db():
+    os.makedirs(os.path.dirname(DB_FILE), exist_ok=True)
+
     if not os.path.exists(DB_FILE):
-        raise FileNotFoundError(
-            "DATABASE NOT FOUND: " + DB_FILE
-        )
+        with open(DB_FILE, "w", encoding="utf-8") as f:
+            json.dump(DEFAULT_DB, f, ensure_ascii=False, indent=2)
 
     try:
         with open(DB_FILE, "r", encoding="utf-8") as f:
